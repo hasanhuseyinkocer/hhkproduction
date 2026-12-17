@@ -9,22 +9,23 @@
 @font-face { font-family: "Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
-  --paper: #E2E1DC;      /* aydınger */
-  --paper-deep: #D6D5CF; /* pafta içi alanlar */
+  --paper: #EFEFEC;      /* taş beyazı */
+  --paper-deep: #E4E3DF; /* görsel zemini */
   --ink: #000;           /* mürekkep */
-  --graphite: #5C5B57;   /* kurşun kalem */
-  --rule: #A3A19A;       /* yardımcı çizgi */
-  --face-top: #EEEDE8;
-  --face-x: #B4B3AD;
-  --face-y: #7D7C77;
+  --graphite: #77766F;   /* ikincil metin */
+  --rule: #D2D0CA;       /* ince çizgi */
+  --face-top: #F8F8F6;
+  --face-x: #DEDDD8;
+  --face-y: #BEBDB7;
   --focus: #2F45D8;
 
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --rail: 88px;
+  --rail: 96px;
   --gutter: clamp(20px, 3.2vw, 48px);
-  --hair: 1px solid var(--ink);
+  --hair: 1px solid var(--rule);
+  --hair-ink: 1px solid var(--ink);
   --hair-soft: 1px solid var(--rule);
 
   /* tip ölçeği: 1.333 oranı */
@@ -61,10 +62,10 @@ ol, ul { list-style: none; }
 /* Annotations: the only place mono + caps are used, the way drawings are labelled */
 .mono, .topbar, .rail__label, .rail__kot, .spec dt, .levels, .tb__k, .chip, .btn, .register__head, .plate__cap span,
 .cv__period, .project__no, .next__k, .facts dt, .field label, .void__label, .link, .hero__meta, .section__title {
-  font-family: var(--mono);
-  font-size: var(--t-xs);
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .01em;
+  text-transform: none;
   font-weight: 400;
 }
 
@@ -462,3 +463,139 @@ main { flex: 1; }
 }
 
 .form__note { font-size: 14px; color: var(--graphite); max-width: 36em; }
+
+
+/* ==========================================================
+   İnceltme katmanı: daha sakin, daha seçkin.
+   Siyah çizgi yalnızca bölüm başlarında; geri kalan her şey
+   açık gri kıl çizgi, ince ağırlıklı tip ve bol boşluk.
+   ========================================================== */
+
+body { font-size: 16px; line-height: 1.6; }
+.topbar { color: var(--graphite); padding-top: 30px; }
+.topbar__sheet span:first-child { color: var(--ink); }
+
+/* Rail: kutusuz dizin, etkin pafta ince bir çizgiyle */
+.rail { border-right: var(--hair); padding: 28px 0 28px; }
+.rail__mark { font-weight: 400; font-size: 18px; letter-spacing: -.02em; }
+.rail__nav ol { border-top: 0; }
+.rail__nav li { border-bottom: 0; }
+.rail__nav a { position: relative; padding: 14px 0 12px; color: var(--graphite); }
+.rail__nav a::before { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: var(--ink); transform: translateY(-50%); transition: width .3s cubic-bezier(.2,.7,.1,1); }
+.rail__code { font-size: 17px; font-weight: 300; letter-spacing: 0; font-family: var(--sans); }
+.rail__label { font-size: 10.5px; letter-spacing: .01em; }
+.rail__nav a:hover { background: transparent; color: var(--ink); }
+.rail__nav a[aria-current="page"] { background: transparent; color: var(--ink); }
+.rail__nav a[aria-current="page"] .rail__label { color: var(--ink); opacity: 1; }
+.rail__nav a[aria-current="page"]::before, .rail__nav a:hover::before { width: 18px; }
+.rail__kot { font-size: 10px; }
+.rail__kot-value { font-family: var(--mono); font-size: 10.5px; color: var(--graphite); }
+
+/* Tip: ince ağırlık, ölçülü harf aralığı */
+.wordmark { font-weight: 300; letter-spacing: -.045em; line-height: .82; margin-top: 4.2vw; }
+.hero__lead { font-weight: 300; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.28; letter-spacing: -.012em; max-width: 19em; }
+.hero__meta { margin: 22px 0 40px; }
+.feature__title, .statement__years, .pagehead__title, .project__title, .next__title,
+.row__title, .studio__lead, .facts dd, .contact__mail, .tb__brand { font-weight: 300; }
+.feature__title { letter-spacing: -.028em; line-height: 1.02; }
+.statement__text { font-weight: 300; letter-spacing: -.022em; line-height: 1.12; }
+.pagehead__title, .project__title, .next__title { letter-spacing: -.045em; }
+.pagehead__title sup { font-family: var(--sans); font-size: 14px; color: var(--graphite); }
+.row__title { letter-spacing: -.018em; }
+.cv__label, .cv__title { font-weight: 400; }
+.pagehead__intro, .project__summary, .prose p:first-child { font-weight: 300; }
+.row__year, .cv__period, .statement__years span, .levels { font-variant-numeric: tabular-nums; }
+.row__year { font-family: var(--sans); font-size: 14px; color: var(--graphite); }
+
+/* Hero: kot cetveli kalktı, iki sütun ve nefes alanı */
+.hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(40px, 6vw, 120px); margin-top: clamp(48px, 6vw, 96px); min-height: min(70vh, 720px); }
+.levels { display: none; }
+.hero__figure { background: var(--paper-deep); }
+.hero__figure--photo img { filter: grayscale(1) contrast(.98) brightness(1.02); }
+
+/* Aksonometri: daha açık yüzler, ince çizgi */
+.axo .ft, .axo .fx, .axo .fy { stroke-width: .75; }
+.axo .m { stroke-width: .4; opacity: .45; }
+.axo .m--l { opacity: .3; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .axo__b { transform: translateY(-28px); }
+  .js .is-built .axo__b { animation-duration: 1.6s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+}
+
+/* Düğmeler: kutu yerine ince çizgili, sakin */
+.btn { gap: 12px; padding: 0 0 6px; border: 0; border-bottom: var(--hair-ink); font-size: 14px; letter-spacing: .005em; }
+.btn:hover { background: transparent; color: var(--graphite); }
+.btn__n { border-left: 0; padding-left: 0; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.btn__n::before { content: "("; } .btn__n::after { content: ")"; }
+.btn--solid { background: var(--ink); color: var(--paper); padding: 15px 22px 14px; border: 0; }
+.btn--solid:hover { background: #2a2a2a; color: var(--paper); }
+.link { border-bottom-color: var(--rule); padding-bottom: 3px; transition: border-color .2s; }
+.link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Bölümler: tek siyah kıl çizgi, daha çok boşluk */
+.section { padding-top: clamp(120px, 14vw, 220px); }
+.section__head { border-bottom: var(--hair-ink); padding-bottom: 14px; margin-bottom: clamp(40px, 4.5vw, 72px); }
+.features { gap: clamp(96px, 11vw, 180px); }
+.feature { gap: clamp(32px, 5vw, 96px); }
+.feature__media img { transition: transform 1.4s cubic-bezier(.16, 1, .3, 1); }
+.feature:hover .feature__media img { transform: scale(1.015); }
+.spec { border-top: var(--hair); }
+.spec dd { font-size: 15px; }
+.void { border: 0; }
+.void path { stroke: var(--rule); }
+.void__label { color: var(--graphite); background: transparent; }
+
+.statement { border-top: var(--hair-ink); padding-top: 28px; margin-top: clamp(140px, 16vw, 260px); }
+
+/* Proje listesi */
+.chip { border: 0; padding: 6px 0 5px; margin: 0 22px 0 0; color: var(--graphite); border-bottom: 1px solid transparent; }
+.chip:hover { background: transparent; color: var(--ink); }
+.chip[aria-pressed="true"] { background: transparent; color: var(--ink); border-bottom-color: var(--ink); }
+.register__head { border-bottom: var(--hair-ink); }
+.row__link { padding: 22px 0 20px; }
+.row__link:hover, .row__link:focus-visible { padding-left: 0; }
+.row__link:hover .row__title { text-decoration: none; color: var(--graphite); }
+.peek { border: 0; box-shadow: none; }
+
+/* Proje sayfası */
+.next { border-top: var(--hair-ink); }
+.next:hover .next__title { transform: translateX(10px); }
+.lightbox__btn { border: 0; background: transparent; font-family: var(--sans); text-transform: none; letter-spacing: .01em; font-size: 13px; }
+.lightbox__btn:hover { background: transparent; color: var(--graphite); }
+
+/* CV, stüdyo, iletişim */
+.cv__group { border-top: var(--hair-ink); }
+.facts { border-top: var(--hair-ink); }
+.contact__mail { border-bottom: 1px solid var(--ink); }
+.form { border-top: var(--hair-ink); }
+.field input { border-bottom: var(--hair); }
+.field textarea { border: var(--hair); }
+.notice { border: var(--hair); }
+
+/* Alt bilgi: antet kutuları yerine sade sütunlar */
+.titleblock { border: 0; border-top: var(--hair-ink); margin-top: clamp(80px, 9vw, 140px); padding-top: 4px; }
+.tb { padding: 16px 16px 18px 0; }
+.tb + .tb { border-left: 0; }
+.tb__k { font-size: 11.5px; }
+.tb__v a { border-bottom-color: var(--rule); }
+.tb--legal { border-top: var(--hair); padding-top: 14px; font-size: 12px; }
+@media (max-width: 1100px) {
+  .tb, .tb:nth-child(3n+3), .tb:nth-child(3n+4) { border-left: 0 !important; border-top: 0; }
+  .tb--legal { border-top: var(--hair); }
+}
+@media (max-width: 900px) {
+  .rail { border-bottom: var(--hair); padding: 0 var(--gutter); }
+  .hero__grid { min-height: 0; margin-top: 32px; }
+  .hero__figure { margin-bottom: 40px; }
+  .rail__toggle { border: 0; padding: 8px 0; }
+  .rail.is-open .rail__toggle { background: transparent; color: var(--ink); }
+  .rail__toggle-label { font-family: var(--sans); text-transform: none; letter-spacing: .01em; font-size: 13px; }
+  .rail__label { font-weight: 300; }
+  .rail__nav a::before { display: none; }
+  .rail__nav a[aria-current="page"] { padding-left: 0; }
+  .rail__nav li { border-bottom: var(--hair); }
+  .hero__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .tb:nth-child(odd):not(.tb--brand):not(.tb--links):not(.tb--legal) { border-left: 0 !important; }
+}
