@@ -1,0 +1,79 @@
+{%- set s = site -%}
+{%- set sheets = labels.sheets -%}
+{%- set current = sheets[0] -%}{%- set pos = 1 -%}
+{%- for sh in sheets -%}{%- if sh.key == sheet -%}{%- set current = sh -%}{%- set pos = loop.index -%}{%- endif -%}{%- endfor -%}
+{%- set fullTitle = (pageTitle + " — " + s.site_name) if pageTitle else (s.site_name + " — " + s.owner_name) -%}
+{%- set desc = pageDescription or s.seo_description -%}
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ desc }}">
+<meta property="og:title" content="{{ fullTitle }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:type" content="website">
+{%- set og = ogSrc or s.hero_image -%}
+{%- if og %}<meta property="og:image" content="https://{{ s.primary_host }}{% ogImage og %}">{% endif %}
+<link rel="canonical" href="https://{{ s.primary_host }}{{ page.url }}">
+<meta name="theme-color" content="#E2E1DC">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body class="sheet-{{ sheet }}">
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="rail" id="rail">
+  <a class="rail__mark" href="/" aria-label="{{ s.site_name }} ana sayfa">hhk.</a>
+  <button class="rail__toggle" type="button" aria-expanded="false" aria-controls="sheet-index">
+    <span class="rail__toggle-code">{{ current.code }}</span>
+    <span class="rail__toggle-label">Paftalar</span>
+  </button>
+  <nav class="rail__nav" id="sheet-index" aria-label="Site paftaları">
+    <ol>
+      {%- for sh in sheets %}
+      <li>
+        <a href="{{ sh.href }}"{% if sh.key == sheet %} aria-current="page"{% endif %}>
+          <span class="rail__code">{{ sh.code }}</span>
+          <span class="rail__label">{{ sh.label }}{% if sh.key == "projects" %} <span class="rail__count">{{ collections.projects.length }}</span>{% endif %}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </nav>
+  <div class="rail__kot" aria-hidden="true">
+    <span class="rail__kot-label">Kot</span>
+    <span class="rail__kot-value" data-kot>+120.00</span>
+  </div>
+</header>
+
+<div class="page">
+  <div class="topbar">
+    <p class="topbar__sheet"><span>{{ current.code }}</span> {{ current.label }}<span class="topbar__of">Pafta {{ pos }} / {{ sheets.length }}</span></p>
+    <p class="topbar__place">{{ s.location_label }}<span class="topbar__sep">/</span>Est. {{ s.est_year }}</p>
+  </div>
+
+  <main id="main">{{ content | safe }}</main>
+
+  <footer class="titleblock" aria-label="Pafta antedi">
+    <div class="tb tb--brand"><span class="tb__k">Ofis</span><span class="tb__brand">{{ s.site_name }}</span></div>
+    <div class="tb"><span class="tb__k">Çizen</span><span class="tb__v">{{ s.owner_name }}</span></div>
+    <div class="tb"><span class="tb__k">Pafta</span><span class="tb__v">{{ current.code }} {{ current.label }}</span></div>
+    <div class="tb"><span class="tb__k">Ölçek</span><span class="tb__v">1:1</span></div>
+    <div class="tb"><span class="tb__k">Tarih</span><span class="tb__v">{{ "" | trDate }}</span></div>
+    <div class="tb tb--links">
+      <span class="tb__k">İletişim</span>
+      <span class="tb__v">
+        {%- if s.email %}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}
+        {%- for k, label in { instagram: "Instagram", linkedin: "LinkedIn", behance: "Behance", youtube: "YouTube" } %}{% set u = s[k] | safeUrl %}{% if u %}
+        <a href="{{ u }}" rel="noopener me" target="_blank">{{ label }}</a>{% endif %}{% endfor %}
+      </span>
+    </div>
+    <p class="tb tb--legal">© {{ s.est_year }}–{{ "" | year }} {{ s.site_name }}. Tüm çizim, görsel ve metinlerin hakları saklıdır.</p>
+  </footer>
+</div>
+</body>
+</html>

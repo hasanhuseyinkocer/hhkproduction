@@ -1,0 +1,158 @@
+# hhkproduction içerik paneli (Decap CMS)
+# Sahip: depoya yazma yetkisi olan hesap. Değişiklikleri "Yayınla" ile siteye çıkarır.
+# Yetkili: depoya yazma yetkisi OLMAYAN herhangi bir GitHub hesabı. Panelde yaptığı her değişiklik
+#   kendi kopyasında (fork) tutulur ve sahibe öneri (pull request) olarak gider. Sahip onaylamadan siteye çıkmaz.
+
+backend:
+  name: github
+  repo: hasanhuseyinkocer/hhkproduction
+  branch: main
+  base_url: https://hhkproduction.com
+  auth_endpoint: api/auth
+  open_authoring: true
+  auth_scope: public_repo
+  squash_merges: true
+  commit_messages:
+    create: "{{collection}}: “{{slug}}” eklendi"
+    update: "{{collection}}: “{{slug}}” güncellendi"
+    delete: "{{collection}}: “{{slug}}” silindi"
+    uploadMedia: "Görsel yüklendi: {{path}}"
+    deleteMedia: "Görsel silindi: {{path}}"
+    openAuthoring: "{{message}} ({{author-login}})"
+
+publish_mode: editorial_workflow
+locale: tr
+site_url: https://hhkproduction.com
+display_url: https://hhkproduction.com
+logo_url: /assets/img/favicon.svg
+
+media_folder: src/uploads
+public_folder: /uploads
+media_library:
+  max_file_size: 24000000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: projeler
+    label: Projeler
+    label_singular: Proje
+    description: "Sıra numarası küçük olan önce gösterilir. “Yayında” kapalıysa proje sitede görünmez."
+    folder: src/projeler
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{title}}"
+    summary: "{{order}}. {{title}} ({{year}})"
+    sortable_fields: ["order", "year", "title"]
+    view_filters:
+      - { label: "Yayında", field: published, pattern: true }
+      - { label: "Taslak", field: published, pattern: false }
+    editor:
+      preview: false
+    fields:
+      - { label: "Proje adı", name: title, widget: string }
+      - { label: "Tür", name: category, widget: string, required: false, hint: "Ör. Konut, Kamusal yapı, Yarışma" }
+      - { label: "Konum", name: location, widget: string, required: false }
+      - { label: "Yıl", name: year, widget: string, required: false }
+      - { label: "Durum", name: status, widget: string, required: false, hint: "Ör. Stüdyo projesi, Uygulandı" }
+      - { label: "Rolüm", name: role, widget: string, required: false }
+      - { label: "Ekip", name: team, widget: string, required: false }
+      - { label: "Ölçek", name: scale, widget: string, required: false }
+      - { label: "Alan", name: area, widget: string, required: false }
+      - { label: "Kısa özet", name: summary, widget: text, required: false, hint: "Listelerde ve arama sonuçlarında görünür. En fazla 2-3 cümle." }
+      - { label: "Proje metni", name: body, widget: markdown, required: false, buttons: ["bold", "italic", "link", "heading-three", "bulleted-list", "numbered-list", "quote"], editor_components: [] }
+      - { label: "Kapak görseli", name: cover, widget: image, required: false, choose_url: false, hint: "JPG, PNG ya da WebP. Site görseli otomatik küçültür." }
+      - label: "Çizimler ve görseller"
+        name: images
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.kind}}: {{fields.caption}}"
+        label_singular: "görsel"
+        hint: "Sürükleyerek sıralayabilirsiniz."
+        fields:
+          - { label: "Görsel", name: image, widget: image, choose_url: false }
+          - label: "Tür"
+            name: kind
+            widget: select
+            default: render
+            options:
+              - { label: "Render", value: render }
+              - { label: "Plan", value: plan }
+              - { label: "Kesit", value: section }
+              - { label: "Görünüş", value: elev }
+              - { label: "Diyagram", value: diagram }
+              - { label: "Maket", value: model }
+              - { label: "Eskiz", value: sketch }
+              - { label: "Fotoğraf", value: photo }
+          - { label: "Açıklama", name: caption, widget: string, required: false, hint: "Ör. Zemin kat planı" }
+      - { label: "Video bağlantısı", name: video_url, widget: string, required: false, hint: "YouTube ya da Vimeo bağlantısı (isteğe bağlı)" }
+      - { label: "Giriş sayfasında göster", name: featured, widget: boolean, default: false, required: false }
+      - { label: "Yayında", name: published, widget: boolean, default: true, required: false }
+      - { label: "Sıra", name: order, widget: number, value_type: int, default: 10, required: false, hint: "Küçük sayı önce gelir." }
+
+  - name: ayarlar
+    label: Site metinleri ve özgeçmiş
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: Site metinleri
+        file: src/_data/site.json
+        fields:
+          - { label: "Marka adı", name: site_name, widget: string }
+          - { label: "Ad soyad", name: owner_name, widget: string }
+          - { label: "Unvan", name: owner_title, widget: string }
+          - { label: "Markanın ilk kullanıldığı yıl", name: est_year, widget: string }
+          - { label: "Konum etiketi (sağ üst köşe)", name: location_label, widget: string }
+          - { label: "Giriş cümlesi", name: hero_text, widget: text }
+          - { label: "Giriş alt satırı", name: hero_meta, widget: string }
+          - { label: "Giriş görseli", name: hero_image, widget: image, required: false, choose_url: false, hint: "Boş bırakılırsa aksonometrik çizim gösterilir." }
+          - { label: "Stüdyo sayfası başlığı", name: about_lead, widget: text }
+          - { label: "Stüdyo sayfası metni", name: about_text, widget: text, hint: "Paragrafları boş satırla ayırın." }
+          - { label: "Stüdyo görseli / portre", name: about_image, widget: image, required: false, choose_url: false }
+          - { label: "Özgeçmiş giriş metni", name: cv_intro, widget: text }
+          - { label: "Özgeçmiş PDF", name: cv_pdf, widget: file, required: false, choose_url: false }
+          - { label: "E-posta", name: email, widget: string, required: false }
+          - { label: "Telefon (boş bırakılırsa gösterilmez)", name: phone, widget: string, required: false }
+          - { label: "Instagram adresi", name: instagram, widget: string, required: false, pattern: ['^(https://.*)?$', "https:// ile başlamalı"] }
+          - { label: "LinkedIn adresi", name: linkedin, widget: string, required: false, pattern: ['^(https://.*)?$', "https:// ile başlamalı"] }
+          - { label: "Behance / Issuu adresi", name: behance, widget: string, required: false, pattern: ['^(https://.*)?$', "https:// ile başlamalı"] }
+          - { label: "YouTube adresi", name: youtube, widget: string, required: false, pattern: ['^(https://.*)?$', "https:// ile başlamalı"] }
+          - { label: "Arama motoru açıklaması", name: seo_description, widget: text }
+          - { label: "Ana alan adı", name: primary_host, widget: hidden }
+      - name: cv
+        label: Özgeçmiş
+        file: src/_data/cv.json
+        fields:
+          - label: "Kayıtlar"
+            name: entries
+            widget: list
+            label_singular: "kayıt"
+            collapsed: true
+            summary: "{{fields.period}} {{fields.title}}"
+            hint: "Sürükleyerek sıralayabilirsiniz. Sitede bölümlere göre gruplanır."
+            fields:
+              - label: "Bölüm"
+                name: section
+                widget: select
+                default: education
+                options:
+                  - { label: "Eğitim", value: education }
+                  - { label: "Deneyim", value: experience }
+                  - { label: "Yarışmalar ve ödüller", value: award }
+                  - { label: "Atölyeler ve sergiler", value: workshop }
+                  - { label: "Yayınlar", value: publication }
+                  - { label: "Yazılımlar", value: software }
+                  - { label: "Beceriler", value: skill }
+                  - { label: "Diller", value: language }
+              - { label: "Başlık", name: title, widget: string }
+              - { label: "Kurum", name: org, widget: string, required: false }
+              - { label: "Şehir", name: place, widget: string, required: false }
+              - { label: "Tarih", name: period, widget: string, required: false, hint: "Ör. 2022 — 2027" }
+              - { label: "Açıklama", name: description, widget: text, required: false }

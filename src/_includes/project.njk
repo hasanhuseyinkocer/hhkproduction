@@ -1,0 +1,71 @@
+---
+layout: layout.njk
+---
+{%- set kinds = labels.kinds -%}
+{%- set embed = video_url | videoEmbed -%}
+{%- set idx = collections.projects | indexOf(page.url) -%}
+{%- set nxt = collections.projects | nextProject(page.url) -%}
+{%- set gallery = images or [] -%}
+{%- set usedKinds = gallery | galleryKinds -%}
+<article class="project">
+  <header class="project__head">
+    <p class="project__no">A1.{{ idx | pad2 }} <span>/ {{ collections.projects.length }}</span></p>
+    <h1 class="project__title">{{ title }}</h1>
+    {% if summary %}<p class="project__summary">{{ summary }}</p>{% endif %}
+  </header>
+
+  <figure class="project__cover">{% cover cover, title, "(min-width: 900px) 90vw, 100vw", "full", false %}</figure>
+
+  <div class="project__body">
+    <aside class="project__spec">
+      <dl class="spec spec--stack">
+        {% if category %}<div><dt>Tür</dt><dd>{{ category }}</dd></div>{% endif %}
+        {% if location %}<div><dt>Konum</dt><dd>{{ location }}</dd></div>{% endif %}
+        {% if year %}<div><dt>Yıl</dt><dd>{{ year }}</dd></div>{% endif %}
+        {% if status %}<div><dt>Durum</dt><dd>{{ status }}</dd></div>{% endif %}
+        {% if role %}<div><dt>Rolüm</dt><dd>{{ role }}</dd></div>{% endif %}
+        {% if scale %}<div><dt>Ölçek</dt><dd>{{ scale }}</dd></div>{% endif %}
+        {% if area %}<div><dt>Alan</dt><dd>{{ area }}</dd></div>{% endif %}
+        {% if team %}<div><dt>Ekip</dt><dd>{{ team }}</dd></div>{% endif %}
+      </dl>
+    </aside>
+    <div class="prose">{{ content | safe }}</div>
+  </div>
+
+  {% if embed %}
+  <section class="project__video" aria-label="Proje videosu">
+    <div class="ratio"><iframe src="{{ embed }}" title="{{ title }} video sunumu" loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe></div>
+  </section>
+  {% endif %}
+
+  {% if gallery.length %}
+  <section class="drawings" aria-labelledby="dr-h" data-gallery>
+    <div class="section__head">
+      <h2 class="section__title" id="dr-h">Çizimler ve görseller</h2>
+      {% if usedKinds.length > 1 %}
+      <div class="chips" role="group" aria-label="Görsel türüne göre süz">
+        <button type="button" class="chip" aria-pressed="true" data-kind="">Tümü</button>
+        {% for k in usedKinds %}<button type="button" class="chip" aria-pressed="false" data-kind="{{ k }}">{{ kinds[k] or k }}</button>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <ol class="plates">
+      {% for img in gallery %}{% plate img, loop.index, title, kinds %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if nxt %}
+  <a class="next" href="{{ nxt.url }}">
+    <span class="next__k">Sonraki proje</span>
+    <span class="next__title">{{ nxt.data.title }}</span>
+  </a>
+  {% endif %}
+</article>
+
+<dialog class="lightbox" data-lightbox aria-label="Görsel görüntüleyici">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lightbox__btn lightbox__prev" data-lb="prev" aria-label="Önceki görsel">Önceki</button>
+  <button type="button" class="lightbox__btn lightbox__next" data-lb="next" aria-label="Sonraki görsel">Sonraki</button>
+  <button type="button" class="lightbox__btn lightbox__close" data-lb="close" aria-label="Kapat">Kapat</button>
+</dialog>

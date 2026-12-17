@@ -1,0 +1,30 @@
+---
+layout: layout.njk
+sheet: cv
+permalink: /ozgecmis/
+pageTitle: Özgeçmiş
+---
+<section class="pagehead">
+  <h1 class="pagehead__title">Özgeçmiş</h1>
+  <p class="pagehead__intro">{{ site.cv_intro }}</p>
+  {% if site.cv_pdf %}<p><a class="btn" href="{{ site.cv_pdf }}" target="_blank" rel="noopener">Özgeçmişi PDF olarak indir</a></p>{% endif %}
+</section>
+<div class="cv">
+  {% for g in cv.entries | cvGroups(labels.cv) %}
+  <section class="cv__group" aria-labelledby="cv-{{ g.key }}">
+    <h2 class="cv__label" id="cv-{{ g.key }}">{{ g.label }}</h2>
+    <ol class="cv__list">
+      {% for it in g.items %}
+      <li class="cv__item{% if not it.period %} cv__item--plain{% endif %}">
+        {% if it.period %}<p class="cv__period">{{ it.period }}</p>{% endif %}
+        <div>
+          <h3 class="cv__title">{{ it.title }}</h3>
+          {% set sub = [it.org, it.place] | select | join(", ") %}{% if sub %}<p class="cv__org">{{ sub }}</p>{% endif %}
+          {% if it.description %}<div class="cv__desc">{{ it.description | paragraphs | safe }}</div>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>

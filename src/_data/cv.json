@@ -1,0 +1,9 @@
+{
+  "entries": [
+    { "section": "education", "title": "Mimarlık Lisans", "org": "Doğu Akdeniz Üniversitesi", "place": "Gazimağusa", "period": "2022 — 2027", "description": "Örnek kayıt: okulunuzu ve tarihleri panelden düzenleyin." },
+    { "section": "experience", "title": "Stajyer Mimar", "org": "Ofis adı", "place": "Şehir", "period": "2025", "description": "Örnek kayıt: staj ve iş deneyimlerinizi panelden ekleyin." },
+    { "section": "award", "title": "Ulusal öğrenci yarışması, mansiyon", "org": "Yarışma adı", "place": "", "period": "2025", "description": "Örnek kayıt." },
+    { "section": "software", "title": "Revit, Rhino, AutoCAD, Enscape, Photoshop", "org": "", "place": "", "period": "", "description": "" },
+    { "section": "language", "title": "Türkçe (ana dil), İngilizce (ileri)", "org": "", "place": "", "period": "", "description": "" }
+  ]
+}

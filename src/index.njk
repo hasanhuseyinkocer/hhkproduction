@@ -1,0 +1,59 @@
+---
+layout: layout.njk
+sheet: home
+permalink: /
+---
+{%- set s = site -%}
+{%- set years = ("" | year) - (s.est_year | int) -%}
+<section class="hero" aria-labelledby="wordmark">
+  <h1 class="wordmark" id="wordmark"><span data-fit lang="en">{{ s.site_name }}</span></h1>
+  <div class="hero__grid">
+    <div class="hero__text">
+      <p class="hero__lead">{{ s.hero_text }}</p>
+      <p class="hero__meta">{{ s.hero_meta }}. {{ s.owner_name }}, {{ s.owner_title | lower }}.</p>
+      <a class="btn" href="/projeler/">Projeleri gör <span class="btn__n">{{ collections.projects.length }}</span></a>
+    </div>
+    <ol class="levels" aria-hidden="true">
+      {% for lv in [120, 100, 80, 60, 40, 20] %}<li><span>+{{ lv }}.00</span></li>{% endfor %}
+      <li class="levels__zero"><span>±0.00</span></li>
+    </ol>
+    <figure class="hero__figure{% if s.hero_image %} hero__figure--photo{% endif %}">
+      {% if s.hero_image %}{% photo s.hero_image, "", "(min-width: 900px) 40vw, 100vw" %}{% else %}{% include "partials/axo.njk" %}{% endif %}
+    </figure>
+  </div>
+</section>
+
+{%- set featured = collections.projects | featured %}
+{% if featured.length %}
+<section class="section" aria-labelledby="sel-h">
+  <div class="section__head">
+    <h2 class="section__title" id="sel-h">Seçili projeler</h2>
+    <a class="link" href="/projeler/">Tüm projeler ({{ collections.projects.length }})</a>
+  </div>
+  <div class="features">
+    {% for p in featured %}
+    <article class="feature">
+      <a class="feature__media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% cover p.data.cover, p.data.title, "(min-width: 900px) 58vw, 100vw" %}</a>
+      <div class="feature__body">
+        <h3 class="feature__title"><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+        <p class="feature__summary">{{ p.data.summary }}</p>
+        <dl class="spec">
+          {% if p.data.category %}<div><dt>Tür</dt><dd>{{ p.data.category }}</dd></div>{% endif %}
+          {% if p.data.location %}<div><dt>Konum</dt><dd>{{ p.data.location }}</dd></div>{% endif %}
+          {% if p.data.year %}<div><dt>Yıl</dt><dd>{{ p.data.year }}</dd></div>{% endif %}
+          {% if p.data.status %}<div><dt>Durum</dt><dd>{{ p.data.status }}</dd></div>{% endif %}
+        </dl>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="statement" aria-label="Stüdyo">
+  <p class="statement__years"><span>{{ years }}</span> yıl</p>
+  <div class="statement__body">
+    <p class="statement__text">{{ s.about_lead }}</p>
+    <a class="link" href="/studyo/">Stüdyoyu tanı</a>
+  </div>
+</section>

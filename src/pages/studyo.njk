@@ -1,0 +1,22 @@
+---
+layout: layout.njk
+sheet: studio
+permalink: /studyo/
+pageTitle: Stüdyo
+---
+{%- set s = site -%}
+<section class="studio">
+  <h1 class="studio__lead">{{ s.about_lead }}</h1>
+  <div class="studio__grid">
+    <figure class="studio__figure">
+      {% if s.about_image %}{% photo s.about_image, s.owner_name, "(min-width: 900px) 36vw, 100vw" %}{% else %}{% include "partials/axo.njk" %}{% endif %}
+    </figure>
+    <div class="studio__text prose">{{ s.about_text | paragraphs | safe }}</div>
+  </div>
+  <dl class="facts">
+    <div><dt>İlk kullanım</dt><dd>{{ s.est_year }}</dd></div>
+    <div><dt>Yıl</dt><dd>{{ ("" | year) - (s.est_year | int) }}</dd></div>
+    <div><dt>Proje</dt><dd>{{ collections.projects.length }}</dd></div>
+    <div><dt>Konum</dt><dd>{{ s.location_label | stripCoords }}</dd></div>
+  </dl>
+</section>

@@ -1,0 +1,46 @@
+---
+layout: layout.njk
+sheet: projects
+permalink: /projeler/
+pageTitle: Projeler
+---
+{%- set projects = collections.projects -%}
+{%- set cats = projects | uniqueCats -%}
+<section class="pagehead">
+  <h1 class="pagehead__title">Projeler<sup>{{ projects.length }}</sup></h1>
+  <p class="pagehead__intro">Stüdyo projeleri, yarışmalar ve uygulanan işler. Bir projeyi açınca render, plan, kesit ve maket fotoğraflarının tamamını görürsünüz.</p>
+</section>
+{% if not projects.length %}
+<p class="empty">Projeler hazırlanıyor. Çok yakında burada olacaklar.</p>
+{% else %}
+<div class="register" data-register>
+  <div class="register__tools">
+    {% if cats.length > 1 %}
+    <div class="chips" role="group" aria-label="Türe göre süz">
+      <button type="button" class="chip" aria-pressed="true" data-filter="">Tümü</button>
+      {% for c in cats %}<button type="button" class="chip" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="chips chips--view" role="group" aria-label="Görünüm">
+      <button type="button" class="chip" aria-pressed="true" data-view="list">Liste</button>
+      <button type="button" class="chip" aria-pressed="false" data-view="grid">Görseller</button>
+    </div>
+  </div>
+  <ol class="register__list" data-view-mode="list">
+    <li class="register__head" aria-hidden="true"><span>Yıl</span><span>Proje</span><span>Tür</span><span>Konum</span><span>Durum</span></li>
+    {% for p in projects %}
+    <li class="row" data-cat="{{ p.data.category }}">
+      <a href="{{ p.url }}" class="row__link">
+        <span class="row__year">{{ p.data.year }}</span>
+        <span class="row__title">{{ p.data.title }}</span>
+        <span class="row__cat">{{ p.data.category }}</span>
+        <span class="row__loc">{{ p.data.location }}</span>
+        <span class="row__status">{{ p.data.status }}</span>
+        <span class="row__media">{% cover p.data.cover, p.data.title, "(min-width: 900px) 30vw, 100vw", "sm" %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="peek" aria-hidden="true" data-peek></div>
+</div>
+{% endif %}

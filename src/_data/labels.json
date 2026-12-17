@@ -1,0 +1,11 @@
+{
+  "kinds": { "render": "Render", "plan": "Plan", "section": "Kesit", "elev": "Görünüş", "diagram": "Diyagram", "model": "Maket", "sketch": "Eskiz", "photo": "Fotoğraf" },
+  "cv": { "education": "Eğitim", "experience": "Deneyim", "award": "Yarışmalar ve ödüller", "workshop": "Atölyeler ve sergiler", "publication": "Yayınlar", "software": "Yazılımlar", "skill": "Beceriler", "language": "Diller" },
+  "sheets": [
+    { "key": "home", "code": "A0", "label": "Giriş", "href": "/" },
+    { "key": "projects", "code": "A1", "label": "Projeler", "href": "/projeler/" },
+    { "key": "cv", "code": "A2", "label": "Özgeçmiş", "href": "/ozgecmis/" },
+    { "key": "studio", "code": "A3", "label": "Stüdyo", "href": "/studyo/" },
+    { "key": "contact", "code": "A4", "label": "İletişim", "href": "/iletisim/" }
+  ]
+}

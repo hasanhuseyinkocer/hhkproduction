@@ -1,0 +1,29 @@
+---
+layout: layout.njk
+sheet: contact
+permalink: /iletisim/
+pageTitle: İletişim
+---
+{%- set s = site -%}
+<section class="contact">
+  <div class="contact__info">
+    <h1 class="pagehead__title">İletişim</h1>
+    <p class="pagehead__intro">İş birliği, staj, yarışma ekibi ya da bir proje hakkında konuşmak için yazın.</p>
+    {% if s.email %}<a class="contact__mail" href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}
+    {% if s.phone %}<a class="contact__phone" href="tel:{{ s.phone | replace(" ", "") }}">{{ s.phone }}</a>{% endif %}
+    <ul class="contact__social">
+      {%- for k, label in { instagram: "Instagram", linkedin: "LinkedIn", behance: "Behance", youtube: "YouTube" } %}{% set u = s[k] | safeUrl %}{% if u %}
+      <li><a href="{{ u }}" target="_blank" rel="noopener me">{{ label }}</a></li>{% endif %}{% endfor %}
+    </ul>
+  </div>
+  {% if s.email %}
+  <form class="form" id="form" data-mailto="{{ s.email }}" novalidate>
+    <p class="form__note">Form, mesajınızı e-posta uygulamanızda hazır olarak açar; göndermeden önce görüp düzenleyebilirsiniz.</p>
+    <div class="field"><label for="f-name">Adınız</label><input id="f-name" name="name" type="text" maxlength="120" autocomplete="name" required></div>
+    <div class="field"><label for="f-subject">Konu <span class="field__opt">(isteğe bağlı)</span></label><input id="f-subject" name="subject" type="text" maxlength="160"></div>
+    <div class="field"><label for="f-body">Mesajınız</label><textarea id="f-body" name="body" rows="7" maxlength="5000" required></textarea></div>
+    <p class="field__err" data-err hidden></p>
+    <button class="btn btn--solid" type="submit">E-postada aç</button>
+  </form>
+  {% endif %}
+</section>
