@@ -176,3 +176,19 @@
     }
   }
 })();
+
+/* Marka filmi: görünür olunca bir kez sessiz oynar; 'Sesli izle' baştan sesli oynatır */
+(function () {
+  var v = document.querySelector('[data-film]');
+  if (!v) return;
+  var btn = document.querySelector('[data-film-sound]');
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function withSound() { v.muted = false; v.currentTime = 0; play(); if (btn) btn.textContent = 'Baştan izle'; }
+  if (btn) btn.addEventListener('click', withSound);
+  v.addEventListener('click', function () { if (v.paused) withSound(); else v.pause(); });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (e) { if (e.isIntersecting) { play(); obs.disconnect(); } });
+  }, { threshold: 0.6 }).observe(v);
+})();
