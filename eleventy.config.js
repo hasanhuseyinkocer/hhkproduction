@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import Image from "@11ty/eleventy-img";
@@ -34,6 +35,13 @@ const voidTag = (title) =>
   `<span class="void" role="img" aria-label="${esc(title)} için henüz görsel eklenmedi"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L400 300M400 0L0 300"/></svg><span class="void__label">Görsel bekleniyor</span></span>`;
 
 export default function (eleventyConfig) {
+  // Önbellek kırıcı: dosya içeriğinin kısa özeti (değişince URL değişir)
+  eleventyConfig.addFilter("v", (path) => {
+    try {
+      const buf = fs.readFileSync("src" + path);
+      return path + "?v=" + crypto.createHash("sha1").update(buf).digest("hex").slice(0, 10);
+    } catch (e) { return path; }
+  });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
