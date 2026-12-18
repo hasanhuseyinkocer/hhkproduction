@@ -9,8 +9,8 @@ pageTitle: Stüdyo
   <h1 class="studio__lead">{{ s.about_lead }}</h1>
   <figure class="film">
     <div class="film__frame">
-      <video class="film__video" data-film autoplay muted playsinline preload="auto" poster="/assets/video/hhk-logo-poster.jpg" width="1920" height="1080" aria-label="hhk marka animasyonu">
-        <source src="/assets/video/hhk-logo.mp4" type="video/mp4">
+      <video class="film__video" data-film autoplay muted playsinline preload="auto" poster="{{ '/assets/video/hhk-logo-poster.jpg' | v }}" width="1920" height="1080" aria-label="hhk marka animasyonu">
+        <source src="{{ '/assets/video/hhk-logo.mp4' | v }}" type="video/mp4">
       </video>
     </div>
     <figcaption class="film__cap">
