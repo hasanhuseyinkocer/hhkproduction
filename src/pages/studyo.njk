@@ -7,17 +7,6 @@ pageTitle: Stüdyo
 {%- set s = site -%}
 <section class="studio">
   <h1 class="studio__lead">{{ s.about_lead }}</h1>
-  <figure class="film">
-    <div class="film__frame">
-      <video class="film__video" data-film autoplay muted playsinline preload="auto" poster="{{ '/assets/video/hhk-logo-poster.jpg' | v }}" width="1920" height="1080" aria-label="hhk marka animasyonu">
-        <source src="{{ '/assets/video/hhk-logo.mp4' | v }}" type="video/mp4">
-      </video>
-    </div>
-    <figcaption class="film__cap">
-      <span class="film__k">Marka filmi, 0:10</span>
-      <button class="film__btn" type="button" data-film-sound>Sesli izle</button>
-    </figcaption>
-  </figure>
   <div class="studio__grid">
     <figure class="studio__figure">
       {% if s.about_image %}{% photo s.about_image, s.owner_name, "(min-width: 900px) 36vw, 100vw" %}{% else %}{% include "partials/axo.njk" %}{% endif %}

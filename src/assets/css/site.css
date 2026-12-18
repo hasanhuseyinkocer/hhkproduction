@@ -600,10 +600,17 @@ body { font-size: 16px; line-height: 1.6; }
   .tb:nth-child(odd):not(.tb--brand):not(.tb--links):not(.tb--legal) { border-left: 0 !important; }
 }
 
-/* Stüdyo: marka filmi — açık paspartu içinde, sayfanın sakin diliyle */
-.film { margin-top: clamp(56px, 7vw, 112px); }
-.film__frame { background: var(--paper-deep); padding: clamp(16px, 3.2vw, 56px); }
-.film__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; cursor: pointer; }
-.film__cap { margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; color: var(--graphite); }
-.film__btn { background: none; border: 0; border-bottom: 1px solid var(--ink); padding: 0 0 4px; color: var(--ink); cursor: pointer; font-size: 13px; }
-.film__btn:hover { color: var(--graphite); }
+/* Açılış animasyonu: ortada, ölçeklenmeden (en fazla doğal 1920 px), zemin rengi üzerinde */
+.intro {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper);
+  padding: 4vh 4vw;
+  transition: opacity .7s ease, visibility 0s linear .7s;
+  animation: intro-failsafe 0s linear 14s forwards; /* JS çalışmazsa yine de kapanır */
+}
+.intro__video { display: block; width: min(1920px, 84vw); max-height: 88vh; height: auto; object-fit: contain; }
+.intro.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro.is-skipped { display: none; }
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }

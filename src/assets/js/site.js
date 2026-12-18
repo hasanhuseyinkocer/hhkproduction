@@ -177,15 +177,27 @@
   }
 })();
 
-/* Marka filmi: görünür olunca bir kez sessiz oynar; 'Sesli izle' baştan sesli oynatır */
+/* Açılış animasyonu: oturum başına bir kez, sonuna kadar oynar, sonra kaybolur */
 (function () {
-  var v = document.querySelector('[data-film]');
-  if (!v) return;
-  var btn = document.querySelector('[data-film-sound]');
-  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  function withSound() { v.muted = false; v.currentTime = 0; play(); if (btn) btn.textContent = 'Baştan izle'; }
-  if (btn) btn.addEventListener('click', withSound);
-  v.addEventListener('click', function () { if (v.paused) withSound(); else v.pause(); });
+  var box = document.querySelector('[data-intro]');
+  if (!box) return;
+  var seen = false;
+  try { seen = sessionStorage.getItem('hhk-intro') === '1'; } catch (e) {}
+  if (seen) { box.classList.add('is-skipped'); return; }
+  var v = box.querySelector('video');
+  var root = document.documentElement;
+  root.classList.add('intro-lock');
+  function done() {
+    if (box.classList.contains('is-done')) return;
+    try { sessionStorage.setItem('hhk-intro', '1'); } catch (e) {}
+    box.classList.add('is-done');
+    root.classList.remove('intro-lock');
+    setTimeout(function () { box.classList.add('is-skipped'); }, 800);
+  }
   v.muted = true;
-  play();
+  v.addEventListener('ended', done);
+  v.addEventListener('error', done, true);
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { done(); });
+  setTimeout(done, 13000); /* takılırsa sayfayı açık tut */
 })();
