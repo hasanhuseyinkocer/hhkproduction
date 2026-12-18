@@ -28,9 +28,6 @@ logo_url: /assets/img/favicon.svg
 
 media_folder: src/uploads
 public_folder: /uploads
-media_library:
-  max_file_size: 24000000
-
 slug:
   encoding: ascii
   clean_accents: true
