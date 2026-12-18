@@ -177,7 +177,7 @@
   }
 })();
 
-/* Açılış animasyonu: oturum başına bir kez, sonuna kadar oynar, sonra kaybolur */
+/* Açılış animasyonu: oturum başına bir kez; sonunda kısa bir kararma, ardından site yumuşakça belirir */
 (function () {
   var box = document.querySelector('[data-intro]');
   if (!box) return;
@@ -187,17 +187,27 @@
   var v = box.querySelector('video');
   var root = document.documentElement;
   root.classList.add('intro-lock');
-  function done() {
-    if (box.classList.contains('is-done')) return;
+  var DIM = 0.7; /* saniye: videonun karardığı süre */
+  var finishing = false;
+  function reveal() {
     try { sessionStorage.setItem('hhk-intro', '1'); } catch (e) {}
     box.classList.add('is-done');
     root.classList.remove('intro-lock');
-    setTimeout(function () { box.classList.add('is-skipped'); }, 800);
+    setTimeout(function () { box.classList.add('is-skipped'); }, 1100);
+  }
+  function finish() {
+    if (finishing) return;
+    finishing = true;
+    box.classList.add('is-dim');           /* 1) siyaha karar */
+    setTimeout(reveal, DIM * 1000 + 150);  /* 2) kısa siyah bekleme, sonra site belirir */
   }
   v.muted = true;
-  v.addEventListener('ended', done);
-  v.addEventListener('error', done, true);
+  v.addEventListener('timeupdate', function () {
+    if (v.duration && v.duration - v.currentTime <= DIM) finish();
+  });
+  v.addEventListener('ended', finish);
+  v.addEventListener('error', function () { finishing = true; reveal(); }, true);
   var p = v.play();
-  if (p && p.catch) p.catch(function () { done(); });
-  setTimeout(done, 13000); /* takılırsa sayfayı açık tut */
+  if (p && p.catch) p.catch(function () { finishing = true; reveal(); });
+  setTimeout(finish, 13000); /* takılırsa sayfayı açık tut */
 })();
